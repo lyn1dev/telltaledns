@@ -318,6 +318,12 @@ button:hover,
   background: var(--surface-2);
   text-decoration: none;
 }
+/* An anchor styled as a button (.btn) is inline by default, which ignores
+   min-height and lets its vertical padding overlap the lines around it;
+   inline-block gives it the same box a <button> gets. */
+a.btn {
+  display: inline-block;
+}
 button.primary {
   background: var(--accent);
   border-color: var(--accent);

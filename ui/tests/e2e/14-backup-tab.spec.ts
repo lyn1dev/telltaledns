@@ -63,6 +63,13 @@ test('api_007 the Backup & restore tab holds the backup card, and its button dow
   await expect(tab).toContainText('telltale backup create --include-qlog');
   const link = tab.getByRole('link', { name: 'Download a backup' });
   await expect(link).toHaveAttribute('href', '/api/v1/backup');
+  // The link is styled as a button (.btn), not plain underlined text: same box
+  // (radius, border, min-height) as the shared button rule, laid out inline-block.
+  const style = await link.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { display: cs.display, borderRadius: cs.borderTopLeftRadius, borderWidth: cs.borderTopWidth, minHeight: cs.minHeight };
+  });
+  expect(style).toEqual({ display: 'inline-block', borderRadius: '10px', borderWidth: '1px', minHeight: '34px' });
   const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
   expect(download.suggestedFilename()).toMatch(/^telltale-.+\.ttbk$/);
   // Reached by the tab strip too, from the first tab.
